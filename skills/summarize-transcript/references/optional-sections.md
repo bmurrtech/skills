@@ -1,51 +1,9 @@
 # Optional sections
 
 Read when the transcript has timestamps, the user asks for a TOC/chapters,
-quotable lines earn a place, proposals / questions / desired outcomes draw a
-*stance*, material decisions/actions/open questions appear, or *focus* asks for
-evidence-linked / meeting-shaped output. Omit headings when empty — never pad.
-
-## Stance on probes
-
-Add `### Stance on probes` when the user named propositions to watch, or the
-room clearly voiced a proposal, question, or desirable outcome and someone
-took a position on it. Not valence mood (pos/neg/neutral). Not discovery
-quadrant *Sentiment* (commitment score) — hand that to `/discovery` only if
-the user asks after this summary.
-
-**Substance labels** (pick one per probe):
-
-| Label | Means |
-|-------|--------|
-| **Endorse** | Clear support for the proposition as framed |
-| **Conditional** | Yes if named conditions hold |
-| **Polite-interest** | Soft yes / "would be nice" without real buy-in |
-| **Reframe** | Rejects or sidesteps the premise; names a different real issue |
-| **Reject** | Clear no |
-| **Defer** | Not now; time or dependency named |
-| **Unclear** | Position too thin to call |
-
-Surface vs substance: record both when they diverge (e.g. surface
-Polite-interest, substance Reframe). Never score polite-interest as Endorse.
-
-Table (or equivalent bullets):
-
-```text
-| Probe | Surface | Substance | Reframe / condition | Evidence | Conf |
-| Would X solve Y? | Polite-interest | Reframe | Real issue is Z | "…nice, but… Z" — Speaker | H |
-```
-
-Rules:
-
-- Probe = question, proposal, solution, or desired outcome as stated
-- Evidence = short quote + speaker (+ timestamp if present); no invention
-- Conf = H / M / L from how explicit the room was
-- Prefer missing a row over inventing a probe the room did not voice
-- User-named probes with no hit → one row: Substance **Unclear**, evidence "not addressed"
-- Soft-yes + "real issue is Z" stays one paired row — do not collapse to "mixed"
-
-**Done when:** every user-named or clearly voiced probe has a row; divergences
-and reframes are explicit.
+quotable lines earn a place, material decisions/actions/open questions appear,
+or *focus* asks for evidence-linked / meeting-shaped output. Omit headings when
+empty — never pad.
 
 ## Decisions
 
@@ -59,7 +17,6 @@ For each decision:
 - Who decided / affirmed, if identifiable
 - Conditions or limits, if stated
 - Evidence: short quote + speaker (+ timestamp when present)
-- Confidence H / M / L from how explicit the room was
 
 Do not upgrade "we talked about X" into a decision. Prefer missing a row over
 invention.

@@ -572,11 +572,12 @@
       "type": "ADR",
       "number": "0015",
       "title": "Donation CTAs via setup; CHANGELOG-extract release notes",
-      "status": "stable",
-      "status_raw": "accepted",
+      "status": "deprecated",
+      "status_raw": "superseded",
       "date": "2026-10-18",
       "month": "2026-10",
       "related": [
+        "/0016-ADR-editorial-github-release-notes.md",
         "/0005-ADR-skills-release-artifact.md",
         "/0013-ADR-prd-tracking-choice.md"
       ],
@@ -584,7 +585,9 @@
         "adr"
       ],
       "supersedes": [],
-      "superseded_by": [],
+      "superseded_by": [
+        "0016-ADR-editorial-github-release-notes"
+      ],
       "related_adrs": [
         "/0005-ADR-skills-release-artifact.md",
         "/0013-ADR-prd-tracking-choice.md"
@@ -593,13 +596,60 @@
       "synopsis": "GitHub Release bodies for this library were a hardcoded stub that ignored `CHANGELOG.md`. Operators also want optional Ko-fi / Buy Me a Coffee (and similar) surfaces for the library and for consumer scaffolds — without forcing funding on every repo. How should funding files, README CTAs, glossary terms, and release-note generation relate — and where does the notes extractor live?",
       "lineage": {
         "predecessors": [],
-        "successors": [],
+        "successors": [
+          "0016-ADR-editorial-github-release-notes"
+        ],
         "roots": [
           "0015-ADR-donation-cta-changelog-release-notes"
         ],
         "ancestors": [],
-        "descendants": [],
+        "descendants": [
+          "0016-ADR-editorial-github-release-notes"
+        ],
         "depth": 0
+      }
+    },
+    {
+      "path": "/0016-ADR-editorial-github-release-notes.md",
+      "slug": "0016-ADR-editorial-github-release-notes",
+      "type": "ADR",
+      "number": "0016",
+      "title": "Editorial GitHub Release notes; CHANGELOG stays the engineering record",
+      "status": "stable",
+      "status_raw": "accepted",
+      "date": "2026-12-26",
+      "month": "2026-12",
+      "related": [
+        "/0015-ADR-donation-cta-changelog-release-notes.md",
+        "/0005-ADR-skills-release-artifact.md",
+        "/0013-ADR-prd-tracking-choice.md"
+      ],
+      "related_kinds": [
+        "adr"
+      ],
+      "supersedes": [
+        "0015-ADR-donation-cta-changelog-release-notes"
+      ],
+      "superseded_by": [],
+      "related_adrs": [
+        "/0005-ADR-skills-release-artifact.md",
+        "/0013-ADR-prd-tracking-choice.md"
+      ],
+      "related_prds": [],
+      "synopsis": "GitHub Release bodies were a verbatim extract of the dated `CHANGELOG.md` section. Local-only and internal engineering bullets (agent scaffolds, `.scratch/` pads, gitignore lines for local dirs) therefore appeared on the public Release page. How should public notes, CHANGELOG, Donation CTA, and the wrap script relate?",
+      "lineage": {
+        "predecessors": [
+          "0015-ADR-donation-cta-changelog-release-notes"
+        ],
+        "successors": [],
+        "roots": [
+          "0015-ADR-donation-cta-changelog-release-notes"
+        ],
+        "ancestors": [
+          "0015-ADR-donation-cta-changelog-release-notes"
+        ],
+        "descendants": [],
+        "depth": 1
       }
     }
   ],
@@ -622,6 +672,11 @@
     {
       "from": "0008-ADR-maintainer-skill-scaffold-local",
       "to": "0009-ADR-local-maintainer-skills-host-path",
+      "type": "supersedes"
+    },
+    {
+      "from": "0015-ADR-donation-cta-changelog-release-notes",
+      "to": "0016-ADR-editorial-github-release-notes",
       "type": "supersedes"
     }
   ],

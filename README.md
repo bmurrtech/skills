@@ -5,8 +5,8 @@ Opinionated skills library for agentic coding: reusable prompts and procedures t
 Built around [Open Knowledge Format (OKF)](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing): a vendor-neutral, agent- and human-friendly way to keep project metadata, context, and curated knowledge portable across tools and sessions.
 
 - Progressive disclosure = token efficiency: agents load only the concepts they need, not the entire wiki, delivering the benefits of RAG without window bloat or text embedding pipelines
-- Shared language and knowledge live in the repo (`CONTEXT.md` + `knowledge/`), never trapped in transient chat history
-- Unified OKF shape for glossary, PRDs (ignore or track), and test maps means skills compose cleanly without custom glue
+- Shared language and OKF memory live in the repo (`CONTEXT.md` Lean L1 + `knowledge/` concepts), never trapped in transient chat history
+- Unified OKF shape for glossary, PRDs (ignore or track), optional discovery, and test maps means skills compose cleanly without custom glue
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/bmurrtech/skills?style=social)](https://github.com/bmurrtech/skills)
@@ -109,7 +109,6 @@ Full catalog with example prompts: [Features](#features) below.
 ├── .gitignore              # patched: ignore local-only paths below
 ├── .scratch/               # created on disk; gitignored
 │   ├── visuals/            # default visual-explainer HTML (+ optional .md)
-│   ├── doop/               # doop session sidecars (canvas URL/id + notes)
 │   ├── adr-optics/         # create-adr glance HTML + fat JSON (slim catalog: docs/adr/catalog.json)
 │   └── ideas/              # idea brain dumps (on demand; promote via roadmap)
 ├── AGENTS.md               # agent ops manual
@@ -124,7 +123,7 @@ Full catalog with example prompts: [Features](#features) below.
     └── prd/                # create-prd home; ignore (A default) or track (B)
 ```
 
-Tree and whys: **[docs/skill-scaffold.md](docs/skill-scaffold.md)** · [knowledge/skill-scaffold.md](knowledge/skill-scaffold.md). Also: [docs/how-to-visual-explainer.md](docs/how-to-visual-explainer.md) · [docs/how-to-adr.md](docs/how-to-adr.md) · [docs/how-to-discovery.md](docs/how-to-discovery.md) · [docs/ROADMAP.md](docs/ROADMAP.md). Setup asks **Commit PRDs?** ([ADR 0013](docs/adr/0013-ADR-prd-tracking-choice.md)).
+Tree and whys: **[docs/skill-scaffold.md](docs/skill-scaffold.md)** · [knowledge/skill-scaffold.md](knowledge/skill-scaffold.md). Also: [docs/how-to-visual-explainer.md](docs/how-to-visual-explainer.md) · [docs/how-to-adr.md](docs/how-to-adr.md) · [docs/how-to-discovery.md](docs/how-to-discovery.md) · [docs/ROADMAP.md](docs/ROADMAP.md). Setup asks **Commit PRDs?** ([ADR 0013](docs/adr/0013-ADR-prd-tracking-choice.md)) and **Enable discovery?** (default Off) then A/B if enabled.
 
 ## Features
 
@@ -132,7 +131,7 @@ Tree and whys: **[docs/skill-scaffold.md](docs/skill-scaffold.md)** · [knowledg
 
 | Skill | What it does | Example prompt |
 |-------|----------------|----------------|
-| [`setup-bmurrtech-skills`](skills/setup-bmurrtech-skills/) | Scaffold AGENTS/CONTEXT/`.scratch`/ADR home; **Commit PRDs?** A/B | `/setup-bmurrtech-skills on this repo` |
+| [`setup-bmurrtech-skills`](skills/setup-bmurrtech-skills/) | Scaffold AGENTS/CONTEXT/`.scratch`/ADR home; **Commit PRDs?** A/B; **Enable discovery?** then A/B | `/setup-bmurrtech-skills on this repo` |
 | [`docx`](skills/docx/) | Edit Word `.docx` via pinned docx-cli (operator-installed) | `/docx Fill this contract template` |
 
 ### Shape and record
@@ -141,7 +140,7 @@ Tree and whys: **[docs/skill-scaffold.md](docs/skill-scaffold.md)** · [knowledg
 |-------|----------------|----------------|
 | [`grill-me`](skills/grill-me/) | Interviews until the design tree is resolved; then A/B/C (PRD / handoff→implement / Go) | `/grill-me on this auth redesign before we code` |
 | [`discovery`](skills/discovery/) | Business analysis: pain points, stakeholder sentiment, and high-impact use cases from messy notes/transcripts; prioritize by business impact + feasibility (P0–P3; prep · capture · brief · rank). [How-to](docs/how-to-discovery.md) · [formula deck](docs/visuals/discovery-skill-formula-deck.html) · team OKF `docs/discovery/<team>/` | `/discovery capture notes at path/to/kickoff.md for Acme` |
-| [`summarize-transcript`](skills/summarize-transcript/) | Already-provided transcript → retained-signal Markdown (*core summary*, themes, takeaways; optional stance / decisions / actions). Not transcription; not a discovery brief | `/summarize-transcript this meeting paste` · `/summarize-transcript path/to/notes.txt` |
+| [`summarize-transcript`](skills/summarize-transcript/) | Already-provided transcript → retained-signal Markdown (*core summary*, themes, takeaways, stance in prose; optional decisions / actions). Not transcription; not a discovery brief | `/summarize-transcript this meeting paste` · `/summarize-transcript path/to/notes.txt` |
 | [`create-prd`](skills/create-prd/) | Writes a sprint PRD under `docs/prd/` (ignore or track per setup) | `/create-prd Turn that grill into a PRD for the MVP` |
 | [`create-adr`](skills/create-adr/) | Records a tracked ADR under `docs/adr/` | `/create-adr for picking Postgres over SQLite` |
 | [`ascii`](skills/ascii/) | Draws structure as plain text in the terminal | `/ascii the request path through the API gateway` |
@@ -176,7 +175,7 @@ Defaults and overrides: **[how-to](docs/how-to-bmurrtech-skills.md#git-lifecycle
 | [`roadmap`](skills/roadmap/) | Moves durable ideas into [docs/ROADMAP.md](docs/ROADMAP.md) | `/roadmap Promote that scratch idea` |
 | [`wait-what`](skills/wait-what/) | Re-explains when the last message did not land | `/wait-what; re-pitch that last explanation` |
 | [`upkeep`](skills/upkeep/) | AGENTS, CLAUDE pointer, CHANGELOG Unreleased; release-cut promote on intent | `/upkeep after that layout change` |
-| [`context`](skills/context/) | Maintains `CONTEXT.md` and the `knowledge/` OKF | `/context Update CONTEXT for the new billing terms` |
+| [`context`](skills/context/) | Maintains Lean `CONTEXT.md` + `knowledge/` OKF memory | `/context Update CONTEXT for the new billing terms` |
 
 ## Want AI to edit your `.docx` files?
 

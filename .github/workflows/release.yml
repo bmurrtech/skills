@@ -64,9 +64,15 @@ jobs:
           TAG="${{ steps.ver.outputs.tag }}"
           TARBALL="dist/bmurrtech-skills-${VERSION}.tar.gz"
           SUM="${TARBALL}.sha256"
+          NOTES_FILE="docs/releases/${VERSION}.md"
+          if [[ ! -f "$NOTES_FILE" ]]; then
+            echo "Missing editorial release notes: $NOTES_FILE" >&2
+            exit 1
+          fi
           NOTES="$(python3 skills/release/scripts/changelog_release_notes.py \
             --version "$VERSION" \
             --repo-root . \
+            --notes-file "$NOTES_FILE" \
             --extra-note "Artifact contains \`skills/\` + \`LICENSE\` only (library OKF/ops/docs excluded). See ADR 0005.")"
           EXTRA=()
           if [[ "${{ steps.ver.outputs.prerelease }}" == "true" ]]; then

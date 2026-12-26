@@ -8,7 +8,7 @@ tags: [skills, agents, glossary]
 
 # bmurrtech/skills
 
-Opinionated library of Agent Skills for agentic coding. This file is the glossary SoT. Progressive disclosure lives under [`knowledge/`](knowledge/index.md). Ops instructions for agents live in [`AGENTS.md`](AGENTS.md) — do not duplicate them here.
+Opinionated library of Agent Skills for agentic coding. This file is the **Lean L1** glossary SoT (short definitions + pointers). Progressive-disclosure **memory** (OKF concepts) lives under [`knowledge/`](knowledge/index.md) — open a concept only when you need depth. Ops live in [`AGENTS.md`](AGENTS.md) — do not duplicate them here.
 
 ## Language
 
@@ -32,7 +32,7 @@ _Avoid_: treating validate-only as proof the skill routes or executes well
 Host UI metadata (`interface`) and `policy.allow_implicit_invocation` for a skill. Required in this library; align policy with whether the skill may model-trigger.
 
 **OKF bundle**:
-A directory of Markdown concept files with YAML frontmatter, linked for progressive disclosure. Root glossary is this file; concepts live under `knowledge/`. PRDs are OKF concepts under `docs/prd/` (ignore or track via setup; this library ignores).
+A directory of Markdown concept files with YAML frontmatter — the repo’s agent **memory** corpus (progressive disclosure). Root glossary is this file (L1); concepts live under `knowledge/` (L2). Path stays `knowledge/` (OKF convention); no `.memory/` root. PRDs are OKF concepts under `docs/prd/` (ignore or track via setup; this library ignores). Discovery OKF under `docs/discovery/` is optional via setup enable gate.
 
 **CONTEXT.md**:
 This glossary. Owned by the `context` skill. Not an ops manual.
@@ -68,8 +68,8 @@ _Avoid_: `how-to-use-…` naming; duplicating setup into every topic how-to; sca
 
 
 **.scratch/**:
-Gitignored local scratch pad for exploratory, pre-PRD, and other agent artifact dumps related to these skills. Includes `.scratch/visuals/` for default **visual-explainer** HTML (optional Markdown companions; durable team/commit visuals → tracked `docs/visuals/`), `.scratch/adr-optics/` for **`create-adr`** at-a-glance HTML + fat `adr-catalog.json` (tracked slim catalog stays `docs/adr/catalog.json`), `.scratch/doop/` for **`doop`** session sidecars (canvas URL/id + meeting notes; Doop DB stays in the Doop install `data/`), `.scratch/handoffs/` for **kept** (non-transitory) **`handoff`** docs, and `.scratch/ideas/` for **`idea`** brain dumps (promote only via **`roadmap`**). Default handoffs are throwaway under the OS temp dir; only an explicit keep signal lands under `.scratch/handoffs/`.
-_Avoid_: committing scratch; using tracked `docs/` for throwaways; `/pm/diagrams` or harness skill dirs as visual SoT; writing default handoffs into the repo; treating scratch ideas as roadmap or tracker commitments; treating Doop `data/` as a consumer-repo path
+Gitignored local scratch pad for exploratory, pre-PRD, and other agent artifact dumps related to these skills. Includes `.scratch/visuals/` for default **visual-explainer** HTML (optional Markdown companions; durable team/commit visuals → tracked `docs/visuals/`), `.scratch/adr-optics/` for **`create-adr`** at-a-glance HTML + fat `adr-catalog.json` (tracked slim catalog stays `docs/adr/catalog.json`), `.scratch/handoffs/` for **kept** (non-transitory) **`handoff`** docs, and `.scratch/ideas/` for **`idea`** brain dumps (promote only via **`roadmap`**). Default handoffs are throwaway under the OS temp dir; only an explicit keep signal lands under `.scratch/handoffs/`. Experimental **`doop`** sidecars (`.scratch/doop/`) are **not** a setup-provisioned subdir while doop is deferred — see [knowledge/doop-deferred.md](knowledge/doop-deferred.md).
+_Avoid_: committing scratch; using tracked `docs/` for throwaways; `/pm/diagrams` or harness skill dirs as visual SoT; writing default handoffs into the repo; treating scratch ideas as roadmap or tracker commitments; treating Doop `data/` as a consumer-repo path; expecting setup to create `.scratch/doop/`
 
 **handoff** (skill):
 Writes one markdown file so a fresh agent can continue without this chat. The file is the brief you point at later — full detail lives there. **Aim:** optional invoke arg when present; else infer. If ≥2 plausible next aims and no arg, one short ask before write. After write, a brief in-chat at-a-glance (path + temp|keep, intent + kind as Display (slug) or none, next action, 2–4 check bullets, reprompt-if-wrong cue) — not a dump of the file. **What travels in the file:** next action, acceptance/constraints/verdict, and session facts the next skill needs. Long specs/plans/ADRs stay path refs (hybrid). **What does not:** “see this chat” as the only carrier of a fact. Irrelevant history stays out. Temp by default; **keep** / clear persist intent → `.scratch/handoffs/`. Shape: `references/handoff-base.md` + optional kind overlays; legend in `references/kind-legend.md`. Name: `{kind}-{slug}-{yyyyMMdd-HHmmss}.md` when a closed kind matches; else `{slug}-{yyyyMMdd-HHmmss}.md`. Decision: [ADR 0012](docs/adr/0012-ADR-handoff-hybrid-kinds.md).
@@ -95,7 +95,7 @@ _Avoid_: dumping the whole `tests/` tree into context each session
 Design-tree interview in frontier rounds; after frontier empty, A/B/C route (**A** `create-prd` recommended, **B** `handoff`→implement, **C** bare `Go`); updates glossary via `context`; warrants ADRs via `create-adr`.
 
 **upkeep** / **context** (skills):
-Ops manual vs glossary/OKF ownership — never cross-edit.
+Ops manual vs Lean glossary / OKF memory ownership — never cross-edit. Depth: [knowledge/context.md](knowledge/context.md).
 
 **Skill scripts vs LLM**:
 Library rule for optional `skills/<name>/scripts/`: LLM for judgment; scripts for cheap deterministic work (formula, sort, validate, compress) when total tool cost or exactness beats letting the model do it. Depth: [knowledge/skill-scripts.md](knowledge/skill-scripts.md).
@@ -106,11 +106,11 @@ User-invoked business-analysis skill for solution creators: turn meetings, trans
 _Avoid_: inventing people, emails, or bands; solution design during discovery; stuffing raw transcripts into the committed bundle; department jargon as schema
 
 **summarize-transcript** (skill):
-User-invoked skill that turns an already-provided transcript into retained-signal Markdown (*core summary*, themes, takeaways; optional stance / decisions / actions / evidence). Long input uses host-LLM map-reduce via assess/chunk scripts. Not transcription from audio/video; not a discovery brief.
-_Avoid_: inventing owners/dates; valence mood scores; marketing publish packs; calling external LLM APIs
+User-invoked skill that turns an already-provided transcript into retained-signal Markdown (*core summary*, themes, takeaways, stance in prose; optional decisions / actions / evidence). Stance uses substance labels (endorse, conditional, polite interest, reframe, reject, defer, unclear) written as sentences. Long input uses host-LLM map-reduce via assess/chunk scripts. Not transcription from audio/video; not a discovery brief.
+_Avoid_: inventing owners/dates; stance scoring tables; confidence scores; valence mood scores; marketing publish packs; calling external LLM APIs
 
 **Discovery OKF bundle**:
-One OKF v0.2 bundle per team at `docs/discovery/<team>/` (root `index.md` with `okf_version` only; concepts `Capture` / `UseCase` / `Ranking` carry `type`; optional rebuildable `catalog.json` cache). Project is optional frontmatter, not a nested bundle. Parent `docs/discovery/index.md` lists teams only. May hold personal/client-confidential fields (names, emails, titles, pain points, sentiment, stack) — setup **Commit discovery records?** A ignore (default) / B track; B → keep repo private. This library **A**. Pattern mirrors PRD A/B ([ADR 0013](docs/adr/0013-ADR-prd-tracking-choice.md)); no separate ADR yet.
+One OKF v0.2 bundle per team at `docs/discovery/<team>/` (root `index.md` with `okf_version` only; concepts `Capture` / `UseCase` / `Ranking` carry `type`; optional rebuildable `catalog.json` cache). Project is optional frontmatter, not a nested bundle. Parent `docs/discovery/index.md` lists teams only. May hold personal/client-confidential fields (names, emails, titles, pain points, sentiment, stack) — setup **Enable discovery?** (default Off) then A ignore / B track; B → keep repo private. This library enabled + **A**. Pattern mirrors PRD A/B ([ADR 0013](docs/adr/0013-ADR-prd-tracking-choice.md)); no separate ADR yet.
 _Avoid_: per-project OKF roots; type subtrees as required layout; treating `catalog.json` as SoT; defaulting to track; public repos on B
 
 **Discovery priority formula**:
@@ -134,19 +134,19 @@ Compact pretrained token the agent thinks with while running a document (*tight*
 _Avoid_: coining words with no prior; restating the same idea as a phrase in three places
 
 **setup-bmurrtech-skills**:
-Idempotent provision of gitignore (incl. `.scratch/`), `.scratch/` + `.scratch/visuals/` + `.scratch/adr-optics/`, tracked `docs/visuals/`, AGENTS/CLAUDE/CONTEXT, knowledge stub, docs/adr index; **Commit PRDs?** A ignore (default) / B track ([ADR 0013](docs/adr/0013-ADR-prd-tracking-choice.md)); **Commit discovery records?** A ignore (default) / B track (private-repo recommend; ref `discovery-tracking.md`); optional **`docx`**; optional **Donation CTA** (default no; re-ask on re-run). Does not install skill folders into harnesses (that is `npx skills`) and does not copy library how-tos / explainers into the consumer. Does not pre-create `.scratch/handoffs/` — **`handoff`** creates it on **keep**. Tree: [docs/skill-scaffold.md](docs/skill-scaffold.md); why: [knowledge/skill-scaffold.md](knowledge/skill-scaffold.md).
+Idempotent provision of gitignore (incl. `.scratch/`), `.scratch/` + `.scratch/visuals/` + `.scratch/adr-optics/` (not `.scratch/doop/` while doop deferred), tracked `docs/visuals/`, AGENTS/CLAUDE/CONTEXT, knowledge stub, docs/adr index; **Commit PRDs?** A ignore (default) / B track ([ADR 0013](docs/adr/0013-ADR-prd-tracking-choice.md)); **Enable discovery?** (default Off) then A ignore / B track (private-repo recommend; ref `discovery-tracking.md`); optional **`docx`**; optional **Donation CTA** (default no; re-ask on re-run). Does not install skill folders into harnesses (that is `npx skills`) and does not copy library how-tos / explainers into the consumer. Does not pre-create `.scratch/handoffs/` — **`handoff`** creates it on **keep**. Tree: [docs/skill-scaffold.md](docs/skill-scaffold.md); why: [knowledge/skill-scaffold.md](knowledge/skill-scaffold.md).
 
 **Donation CTA**:
-Optional setup choice to scaffold repo funding surfaces: `.github/FUNDING.yml`, a README **Support this Repo** section (badges + links), and matching `CONTEXT.md` glossary entries for the chosen platforms/URLs. Default **no**; re-ask on every setup run. This OSS library keeps its own README heading **Support open source**. Decision: [ADR 0015](docs/adr/0015-ADR-donation-cta-changelog-release-notes.md).
+Optional setup choice to scaffold repo funding surfaces: `.github/FUNDING.yml`, a README **Support this Repo** section (badges + links), and matching `CONTEXT.md` glossary entries for the chosen platforms/URLs. Default **no**; re-ask on every setup run. This OSS library keeps its own README heading **Support open source**. Decision: [ADR 0016](docs/adr/0016-ADR-editorial-github-release-notes.md) (CTA retained from superseded [ADR 0015](docs/adr/0015-ADR-donation-cta-changelog-release-notes.md)).
 _Avoid_: inventing non-GitHub funding filenames; forcing CTAs on private/internal repos without asking; using “Support open source” wording in non-OSS consumer scaffolds
 
 **FUNDING.yml**:
 GitHub-recognized funding file at `.github/FUNDING.yml` (Sponsors sidebar). Preferred platforms here: Ko-fi + Buy Me a Coffee usernames; other keys left empty unless the operator supplies them. This library: `ko_fi` / `buy_me_a_coffee` → `bmurrtech`.
 _Avoid_: `CTA.yaml` or other nonstandard names GitHub ignores
 
-**Release notes (CHANGELOG extract)**:
-GitHub Release body built by extracting the matching dated `## [<version>]` section from `CHANGELOG.md`, plus a short install/artifact blurb and an optional Donation CTA footer when funding context exists. Owned by the tag-triggered release workflow (and the same pattern in **`release`** bootstrap scaffolds). SoT script: `skills/release/scripts/changelog_release_notes.py` (this library’s CI calls it in-place; bootstrap copies it into consumer `scripts/`). Decision: [ADR 0015](docs/adr/0015-ADR-donation-cta-changelog-release-notes.md).
-_Avoid_: hardcoded stub release bodies that ignore CHANGELOG; competing `gh release create` notes when the workflow owns publication; a second ops copy under repo `scripts/`
+**Release notes**:
+Public GitHub Release body: editorial, feature- and benefit-oriented Markdown composed by **`release`** at `docs/releases/<version>.md`, then wrapped with an optional install/artifact blurb, a link to `CHANGELOG.md`, and an optional Donation CTA footer. CHANGELOG remains the engineering record and is not pasted into the Release page. Owned by the tag-triggered release workflow (and the same pattern in **`release`** bootstrap scaffolds). Wrap SoT: `skills/release/scripts/changelog_release_notes.py` (this library’s CI calls it in-place; bootstrap copies it into consumer `scripts/`). Decision: [ADR 0016](docs/adr/0016-ADR-editorial-github-release-notes.md).
+_Avoid_: pasting the dated CHANGELOG section into GitHub notes; publishing local-only or gitignored work; hardcoded stub bodies; competing `gh release create` notes when the workflow owns publication; a second ops copy under repo `scripts/`
 
 **visual-explainer**:
 Lean Agent Skill that turns architectures, diffs, plans, tables, and related intent into self-contained HTML. Default **`.scratch/visuals/`**; tracked **`docs/visuals/`** on durable cues (team/group/commit/docs). Resolves mode then home; unclear mode or help → suggest once from content. Modes: diagram, visual-plan, slides, diff-review, plan-review, project-recap, fact-check. Optional AI-readable Markdown companion (same basename, same home) only when requested; ask before replace. [ADR 0014](docs/adr/0014-ADR-visual-explainer-homes.md). Inspired by [nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer) (MIT); no Pi/MCP/PPTX bundle in this remake.
@@ -160,9 +160,9 @@ _Avoid_: regenerating SlideEngine / nav / scaling per deck; treating the referen
 Before slide bodies: the full deck as an ordered list of action titles (takeaway sentences, not topic labels). Titles alone must read as a coherent story (chat-only unless the user asks a file); then a per-slide **visual pattern** map (concept → `vx-*` pattern from the skill catalog) and bodies fill in (auto-continue unless interrupted). Frame classes (title / divider / statement / …) hold the slide; patterns (funnel, quadrant, merge, proportion, calculator, scale, pills, …) hold the visual. Free-form OK with a one-line why. Sans-default type; expressive display only when asked. Surf/raster only on ask or supplied brand assets. Deliver only after `check_slides` is green.
 _Avoid_: topic-label titles (“Customer Sentiment”); writing HTML before the title story and pattern map exist; hard-gating every outline for user OK by default; proactive surf; shipping a deck with a failing checker; domain-specific nouns in frozen skill refs (placeholders only)
 
-**doop** (skill, local-only):
-Experimental localhost Doop canvases for business-process and present-state architecture diagrams via MCP. **Not shipped** in the product catalog while `skills/doop/` is gitignored (kept on disk for library dogfood). Session sidecars → **`.scratch/doop/`**; canvas data stays in the Doop install. Not UI mockups (prefer **visual-explainer** / raw Doop) and not ascii-only Markdown diagrams (**`ascii`**).
-_Avoid_: treating doop as a published skill; Doop Agent Settings as primary path; skill-owned export/graduate; treating Doop `data/` as a repo path
+**doop** (skill, local-only / deferred):
+Experimental localhost Doop canvases via MCP. **Deferred** from the published catalog (0.3.0+); gitignored under `skills/doop/` for library dogfood only. Setup does **not** provision `.scratch/doop/`. Re-add checklist: [knowledge/doop-deferred.md](knowledge/doop-deferred.md).
+_Avoid_: treating doop as a published skill; expecting consumer setup to create doop scratch; Doop Agent Settings as primary path
 
 **docx**:
 Word `.docx` via pinned **docx-cli** on PATH (operator-installed; pin **0.26.0**). Skill probes version/pin and prints OS-specific **manual** prereq commands on failure — does not download or auto-install CLI/office. Install how-to: [docs/how-to-docx-cli.md](docs/how-to-docx-cli.md). Word or LibreOffice required for render/import. Prefer **`ensure_toolchain`** façade; cores remain `ensure_docx` / `ensure_office`. **ToolchainReady** is the typed evidence report (pin ok ∧ office ready). DIGESTS = operator verify for the pin only. Posture: [ADR 0011](docs/adr/0011-ADR-skill-scanner-posture-prereqs.md). Optional **themes** (professional / technical / editorial) restyle create output — kits under `skills/docx/references/themes/`; not domain templates.
@@ -173,7 +173,7 @@ Portable skill for any consumer repo: **`implement`**, **`code-review`**, **`tdd
 _Avoid_: requiring `quick_validate.py` for ordinary app/lib work; assuming every consumer is a skills monorepo; default issue-body fetch in code-review; treating Git publish as part of **`implement`**; nesting **`implement`** inside **`code-review`**; loading agent-artifacts / **`tdd`** on every review when the gate is false
 
 **Library-specific skill**:
-Opinionated for this library (or repos that opted into the convention): **`writing-for-agents`**, **`writing-for-humans`**, **`discovery`**, **`setup-bmurrtech-skills`**, **`docx`**, **`visual-explainer`**, **`create-prd`** / **`create-adr`** homes, **`upkeep`** / **`context`** as glossary/ops maintainers. Local-only experimental **`doop`** is gitignored under `skills/doop/` until stable-ready.
+Opinionated for this library (or repos that opted into the convention): **`writing-for-agents`**, **`writing-for-humans`**, **`discovery`**, **`setup-bmurrtech-skills`**, **`docx`**, **`visual-explainer`**, **`create-prd`** / **`create-adr`** homes, **`upkeep`** / **`context`** as glossary/ops maintainers. Experimental **`doop`** remains deferred — [doop-deferred](knowledge/doop-deferred.md).
 _Avoid_: shipping library layout rules inside universal sprint skills
 
 **Skills release artifact**:
@@ -181,7 +181,7 @@ Versioned install tarball of `skills/` + `LICENSE` only. Library `knowledge/` / 
 _Avoid_: shipping full-repo trees as the install artifact; overlaying library OKF onto consumer roots
 
 **Git lifecycle**:
-Composable skills **`commit`** / **`merge`** / **`release`** (catalog group in `skills.sh.json`, README, how-to): durable local change + optional review-branch/PR; integrate a chosen PR under GitHub-enforced gates; prove repo-native build contract then deliberate `v*` tag (existing contract > ecosystem defaults; this library dogfoods ADR 0005). **`commit`** orchestrates maintenance (**`upkeep`** always when applicable; **`roadmap`** status when ledger impact); under `release_intent`, **`commit`** / **`release`** require **`upkeep`** release-cut then **CHANGELOG verify** before stage/commit/push/tag; **`release`** owns version/channel intent + gates, not file mutation; **`merge`** never mutates a reviewed head for missing maintenance.
+Composable skills **`commit`** / **`merge`** / **`release`** (catalog group in `skills.sh.json`, README, how-to): durable local change + optional review-branch/PR; integrate a chosen PR under GitHub-enforced gates; prove repo-native build contract then deliberate `v*` tag (existing contract > ecosystem defaults; this library dogfoods ADR 0005). **`commit`** orchestrates maintenance (**`upkeep`** always when applicable; **`roadmap`** status when ledger impact); under `release_intent`, **`commit`** / **`release`** require **`upkeep`** release-cut then **CHANGELOG verify** before stage/commit/push/tag; **`release`** owns version/channel intent + gates and editorial GitHub notes (`docs/releases/<version>.md`), not CHANGELOG mutation; **`merge`** never mutates a reviewed head for missing maintenance.
 _Avoid_: one mega-git skill; default push without intent; inventing merge gates beyond GitHub policy; naming **`code-review`** inside **`merge`**; tagging in the same run as first release-workflow bootstrap; alternate packaging when `package_skills.py` + tag workflow exist; inventing version outside the gate table; skipping upkeep or CHANGELOG verify on release cuts
 
 **Version gate** / **publication gate**:
@@ -197,7 +197,7 @@ _Avoid_: promoting Unreleased→dated outside `upkeep`; inventing version in `co
 1. **Tracked/published skills live only in `skills/`.** Library-local skills may sit under ignored `.agents/skills/` (host-readable; not product; not OKF; not release). Skill-named paths at **repo root** are not SoT (install noise) — never dual-track.
 2. **No glossary/ops duplication.** Skill mint/modify/improve **practices** live in [knowledge/agent-skill.md](knowledge/agent-skill.md) + glossary terms above; `AGENTS.md` keeps commands and points here — do not paste the essay into ops.
 3. **`docs/prd/` policy** — setup A/B ([ADR 0013](docs/adr/0013-ADR-prd-tracking-choice.md)); this library **A**. Ops bullets in `AGENTS.md`. ADRs stay tracked.
-4. **`docs/discovery/` policy** — setup A/B (default ignore; B = private repo); this library **A**. Discovery skill does not own gitignore warnings. ADRs stay tracked.
+4. **`docs/discovery/` policy** — setup enable gate (default off) then A/B if enabled (default ignore; B = private repo); this library **A** (enabled + ignored). Discovery skill does not own gitignore warnings. ADRs stay tracked.
 5. **Release artifacts exclude library OKF/ops/docs** — filter at package time; keep `knowledge/` tracked.
 
 Post-`implement`/`code-review` housekeeping lives in [`AGENTS.md`](AGENTS.md) Boundaries — not restated here.

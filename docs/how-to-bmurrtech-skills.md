@@ -45,7 +45,7 @@ Spine from install through ship. Three shape entries; take one.
 |   .scratch/ (+ visuals,           |
 |   adr-optics), AGENTS, CLAUDE,    |
 |   CONTEXT, knowledge/, docs/adr   |
-|   docs/prd + docs/discovery A/B; optional docx / donation CTA |
+|   docs/prd A/B; discovery enable then A/B; optional docx / donation CTA |
 +================+================+
                  |
                  v
@@ -260,25 +260,30 @@ Team OKF for **`discovery`**: prep → capture → brief → rank under
 business details, pain points, stakeholder sentiment, tech stack/systems, and
 other client-confidential fields. Operator how-to: [how-to-discovery.md](how-to-discovery.md).
 
-**Setup choice (re-asked every run):** **A** ignore (default) · **B** track —
-retargets `.gitignore` + `AGENTS.md` (+ `CONTEXT.md` when applicable). Same
-patch discipline as PRDs ([discovery-tracking.md](../skills/setup-bmurrtech-skills/references/discovery-tracking.md)).
-**B** only on explicit choice — keep the repo **private** (never public).
+**Setup choices (re-asked every run):**
+
+1. **Enable discovery?** — **No** / Off (default) · **Yes** → then Commit A/B  
+2. If enabled: **A** ignore (default) · **B** track — retargets `.gitignore` +
+   `AGENTS.md` (+ `CONTEXT.md` when applicable). Same patch discipline as PRDs
+   ([discovery-tracking.md](../skills/setup-bmurrtech-skills/references/discovery-tracking.md)).
+   **B** only on explicit choice — keep the repo **private** (never public).
 
 ```text
 +------------------+     +------------------+
 | Always tracked   |     | docs/discovery/  |
-| docs/adr/        |     | A: gitignored    |
-| CONTEXT.md       |     | B: tracked       |
-| knowledge/       |     | (keep private)   |
-+------------------+     +------------------+
-         ^                        |
-         | cite                   | author with discovery
+| docs/adr/        |     | Off: omitted     |
+| CONTEXT.md       |     | A: gitignored    |
+| knowledge/       |     | B: tracked       |
++------------------+     | (keep private)   |
+         ^               +------------------+
+         | cite                   |
+         | author with discovery (when enabled)
          +------------------------+
 ```
 
-- Why default-ignore: personal/client data must not land in public git history by accident
-- This library dogfoods **A** (`/docs/discovery/` in `.gitignore`)
+- Why default Off: many repos never run BA/FDE discovery; omit the surface until asked
+- Why A when enabled: personal/client data must not land in public git history by accident
+- This library dogfoods enabled + **A** (`/docs/discovery/` in `.gitignore`)
 - Author with **`discovery`**; do not invent people or bands
 
 ## Skill registry
@@ -289,7 +294,7 @@ Details live here (README keeps a short index only).
 
 | Skill | Role |
 |-------|------|
-| **`setup-bmurrtech-skills`** | Idempotent scaffold: gitignore, `.scratch/` (+ `visuals/`, `adr-optics/`, `doop/`), `docs/visuals/`, AGENTS/CLAUDE/CONTEXT, knowledge stub, `docs/adr/`, **Commit PRDs?** + **Commit discovery records?** A ignore / B track (default A; re-ask on re-run; discovery B → private repo). Optional **`docx`**. Optional **Donation CTA** (FUNDING.yml + README **Support this Repo** + CONTEXT; default no). Never silent overwrite. Tree: [skill-scaffold.md](skill-scaffold.md). |
+| **`setup-bmurrtech-skills`** | Idempotent scaffold: gitignore, `.scratch/` (+ `visuals/`, `adr-optics/`), `docs/visuals/`, AGENTS/CLAUDE/CONTEXT, knowledge stub, `docs/adr/`, **Commit PRDs?** A/B + **Enable discovery?** (default Off) then A/B if enabled (re-ask on re-run; discovery B → private repo). Optional **`docx`**. Optional **Donation CTA** (FUNDING.yml + README **Support this Repo** + CONTEXT; default no). Never silent overwrite. No `.scratch/doop/` while doop deferred. Tree: [skill-scaffold.md](skill-scaffold.md). |
 | **`docx`** | Word `.docx` via pinned docx-cli (operator install — [how-to-docx-cli.md](how-to-docx-cli.md)); LibreOffice/Word probe. Opt in at setup or `--skill docx`. |
 
 ### Shape and record
@@ -321,7 +326,7 @@ Safe Git/GitHub publish → integrate → cut. Defaults favor local durability a
 |-------|------|
 | **`commit`** | Local-first commit; orchestrates **`upkeep`** (+ **`roadmap` status** on ledger impact); on push intent → short branch + PR; on “push to main” → canonical push when allowed. Canonical push never skips maintenance. |
 | **`merge`** | Choose PR; hard-stop on GitHub-enforced gates **or** missing maintenance on the reviewed head (route back to **`commit`**); surface advisory findings; expected-head merge/queue; safe cleanup. |
-| **`release`** | Discover contract (existing > ecosystem defaults); **version gate** → prep via **`commit`** (release context) → local validate → **publication gate** → annotated `v*` tag; bootstrap thin workflow only when earned (no tag same run). Does not mutate CHANGELOG. |
+| **`release`** | Discover contract (existing > ecosystem defaults); **version gate** → prep via **`commit`** (release context) → compose editorial GitHub notes at `docs/releases/<version>.md` (link CHANGELOG; do not paste it) → local validate → **publication gate** → annotated `v*` tag; bootstrap thin workflow only when earned (no tag same run). Does not mutate CHANGELOG. |
 
 **Defaults vs overrides (`commit`):** Intent→Mode matrix lives in
 [`skills/commit/SKILL.md`](../skills/commit/SKILL.md#intent) (SoT). Prompt
@@ -355,7 +360,7 @@ More examples:
 | **`idea`** | Preserve-first brain dump under `.scratch/ideas/`. No promote, no trackers, no implement. |
 | **`roadmap`** | Ensure/promote/status into public [ROADMAP.md](ROADMAP.md); GitHub/Fizzy publish only on separate explicit intent. Templates: `skills/roadmap/references/`. |
 | **`wait-what`** | STE re-pitch when an explanation did not land. |
-| **`upkeep`** | `AGENTS.md`, `CLAUDE.md` pointer, `CHANGELOG.md` Unreleased; **release-cut** promotes Unreleased → dated when `release_intent` + confirmed version. |
+| **`upkeep`** | `AGENTS.md`, `CLAUDE.md` pointer, `CHANGELOG.md` Unreleased (tracked operator change only; omit local-only); **release-cut** promotes Unreleased → dated when `release_intent` + confirmed version. Public GitHub notes are **`release`**. |
 | **`context`** | `CONTEXT.md` + `knowledge/` OKF — no ops-manual edits. |
 
 Future orchestration (`ultrawork` / `ralph` OMX integration): [ROADMAP.md](ROADMAP.md) — not minted yet.

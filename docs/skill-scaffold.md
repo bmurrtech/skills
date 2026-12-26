@@ -18,7 +18,6 @@ missing pieces; asks before replacing non-empty files.
 ├── .scratch/               # created on disk; gitignored
 │   ├── visuals/            # default visual-explainer HTML (+ optional .md)
 │   ├── adr-optics/         # create-adr at-a-glance HTML + fat adr-catalog.json
-│   ├── doop/               # doop session sidecars (canvas URL/id + notes)
 │   └── ideas/              # idea brain dumps (on demand; promote via roadmap)
 ├── AGENTS.md               # agent ops manual
 ├── CLAUDE.md               # body is exactly: AGENTS.md
@@ -38,7 +37,7 @@ Skill folders land wherever your agent host installs them (often
 Optional docx toolchain and optional Donation CTA (FUNDING.yml + README
 **Support this Repo**) if you opt in during setup. PRD track vs ignore:
 setup **Commit PRDs?** ([ADR 0013](adr/0013-ADR-prd-tracking-choice.md)).
-Discovery records: setup **Commit discovery records?** (default **A**; **B** → private repo).
+Discovery: setup **Enable discovery?** (default **No** / Off) then **Commit discovery records?** **A**/**B** if enabled (**B** → private repo).
 
 ## Artifacts (what)
 
@@ -48,15 +47,14 @@ Discovery records: setup **Commit discovery records?** (default **A**; **B** →
 | `.scratch/` | Creates on disk (ignored). Exploratory dumps. Default handoffs stay in OS temp; **keep** → `.scratch/handoffs/` (created on demand by **`handoff`**). Ideas → `.scratch/ideas/` (created on demand by **`idea`**). |
 | `.scratch/visuals/` | Creates on disk (renames legacy `.scratch/diagrams/` → `visuals/` when safe). Default **visual-explainer** HTML (+ optional `.md` companions). |
 | `.scratch/adr-optics/` | Creates on disk. **`create-adr`** glance (`adr-at-a-glance.html` + fat JSON); slim tracked catalog is `docs/adr/catalog.json`. |
-| `.scratch/doop/` | Creates on disk. **`doop`** session sidecars (canvas URL/id + meeting notes). Doop DB stays in the Doop install. |
-| `AGENTS.md` | Lean ops manual stub (commands, boundaries, Test index stub). PRD bullets match setup A/B. |
+| `AGENTS.md` | Lean ops manual stub (commands, boundaries, Test index stub). PRD + discovery bullets match setup choices. |
 | `CLAUDE.md` | Body exactly `AGENTS.md` (optional trailing newline). |
 | `CONTEXT.md` | Root glossary stub (OKF). PRD locality matches A/B when stub/edit applies. |
 | `knowledge/index.md` | Minimal OKF catalog pointing at `CONTEXT.md`. |
 | `docs/adr/index.md` | Empty tracked ADR catalog table. |
 | `docs/visuals/` | Creates on disk. Tracked **visual-explainer** home for team/commit/docs cues ([ADR 0014](adr/0014-ADR-visual-explainer-homes.md)). |
 | `docs/prd/` | Policy via setup **Commit PRDs?** — **A** ignore (default) / **B** track ([ADR 0013](adr/0013-ADR-prd-tracking-choice.md)). Files authored later with **`create-prd`**. |
-| `docs/discovery/` | Policy via setup **Commit discovery records?** — **A** ignore (default) / **B** track (private-repo recommend). Files authored later with **`discovery`**. |
+| `docs/discovery/` | Policy via setup **Enable discovery?** (default Off) then **A** ignore / **B** track (private-repo recommend). Files authored later with **`discovery`**. |
 | Optional docx | If you opt in: ensure **`docx`** skill path / toolchain. Default **no**. |
 | Optional Donation CTA | If you opt in + supply URLs: `.github/FUNDING.yml`, README **Support this Repo**, CONTEXT glossary entries. Default **no**. |
 

@@ -1,18 +1,20 @@
 ---
 title: context
-description: Skill and practice for maintaining CONTEXT.md and the knowledge OKF bundle.
+description: Skill and practice for maintaining CONTEXT.md and the knowledge OKF memory bundle.
 type: concept
-tags: [glossary, okf, context]
+tags: [glossary, okf, context, memory]
 ---
 
 # context
 
-**context** (the skill) maintains domain language and the OKF bundle.
+**context** (the skill) maintains domain language and the OKF **memory**
+bundle under `knowledge/` — progressive disclosure for agents, not a Hermes-
+style always-on `MEMORY.md`.
 
 ## Owns
 
-- [`CONTEXT.md`](../CONTEXT.md) — glossary only
-- [`knowledge/`](index.md) — concept files and index
+- [`CONTEXT.md`](../CONTEXT.md) — Lean L1 glossary (short lines + pointers)
+- [`knowledge/`](index.md) — concept files and index (L2); linked ADRs/how-tos/scripts are L3
 
 ## Does not own
 
@@ -22,8 +24,10 @@ tags: [glossary, okf, context]
 
 - When a term resolves, update the glossary immediately.
 - Prefer precise canonical terms; list aliases under `_Avoid_`.
-- No implementation detail in the glossary — link to ADRs or skills instead.
+- No implementation detail in the glossary — link to concepts, ADRs, or skills.
+- Search `knowledge/index.md` before minting a new concept; update in place when possible.
 - Keep OKF concepts linked from `knowledge/index.md` with short descriptions.
+- After substantial work, run a memory review: persist only durable project knowledge.
 
 ## When
 

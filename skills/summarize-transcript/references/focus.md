@@ -12,7 +12,7 @@ Map optional inputs into one line. Do not request missing fields.
 | area of interest / topic | what to emphasize |
 | preferred depth | how deep to go |
 | intended use | what the summary is for |
-| probes / proposals / outcomes to watch | *stance* targets in the directive |
+| probes / proposals / outcomes to watch | *stance* targets to judge in prose |
 | free-form steer | as stated |
 
 Format:
@@ -36,7 +36,7 @@ FOCUS: Highlight business implications and priority tradeoffs.
 FOCUS: Write for a non-technical executive audience; keep jargon light.
 FOCUS: Prefer depth on risks, constraints, and open questions.
 FOCUS: Emphasize what matters for a discovery brief handoff later.
-FOCUS: Stance on whether X solves Y; capture soft-yes and reframes to the real issue.
+FOCUS: Judge whether the room treats X as solving Y; write the stance in prose, including a reframe to the real issue.
 FOCUS: Prefer evidence-linked decisions and action items for the sponsoring team.
 ```
 
@@ -50,9 +50,10 @@ Then every synthesis pass must visibly weight those blockers in the *core
 summary*, themes, and takeaways without inventing blockers absent from the
 transcript.
 
-When *focus* names probes, also emit `### Stance on probes` per
-[optional-sections.md](optional-sections.md) — still omit the heading if no
-probe was voiced and none were user-named.
+When *focus* names probes, judge them with [stance.md](stance.md) and write
+the result into Overview, themes, and takeaways. Still omit a judgment the
+room never voiced, unless the user named that probe — then say it was not
+addressed.
 
 When *focus* asks for evidence-linked or meeting-shaped output, prefer the
 Decisions / Action items / Open questions / Evidence sections in

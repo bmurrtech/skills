@@ -4,10 +4,11 @@ description: >
   Summarizes an already-provided transcript into retained *signal*: a structured
   Markdown summary for action and later reference. Use when the user pastes or
   points at a meeting, interview, talk, or conversation transcript and wants a
-  *core summary*, thematic sections, implications, takeaways, or *stance* on
-  proposals/questions/outcomes; when long input needs in-session map-reduce; or
-  when they ask to summarize a transcript — not a discovery brief (/discovery)
-  or design doc (/design-doc), and not transcription from audio/video.
+  *core summary*, thematic sections, implications, takeaways, or how the room
+  received proposals and questions; when long input needs in-session map-reduce;
+  or when they ask to summarize a transcript — not a discovery brief
+  (/discovery) or design doc (/design-doc), and not transcription from
+  audio/video.
 disable-model-invocation: true
 ---
 
@@ -57,19 +58,21 @@ Strategy hint is advisory. If one pass will not fit cleanly → read
 1. Name the central idea or tension.
 2. List supporting themes (arguments, mental models, patterns, risks,
    implications).
-3. Note *stance* probes when user-named or clearly voiced (proposal / question /
-   desired outcome + surface vs substance + reframe). Keep soft-yes + reframe as
-   one pair.
+3. When the user named probes, or the room clearly took a position on a
+   proposal, question, or desired outcome, read
+   [references/stance.md](references/stance.md) and judge each with one
+   label. Keep a soft yes paired with a different real issue as one judgment.
 4. Note material decisions, commitments, action items, and open questions when
    the transcript supports them — owner/due only when explicit.
 5. Compress repetition; keep *nuance* and detail that change meaning — prefer
-   missing compression over missing key takeaways, *signal*, or reframe pairs.
+   missing compression over missing key takeaways, *signal*, or *stance*
+   judgments.
 6. Drop filler, off-topic chatter, hype, and vague motivational language.
 
 Apply *focus* when present; do not invent a focus or probe the user/room did
 not give.
 
-**Done when:** central idea + theme list exist; stance pairs and
+**Done when:** central idea + theme list exist; *stance* judgments and
 decision/action/open-question notes recorded when earned; discarded material is
 only noise or pure duplicate.
 
@@ -92,12 +95,13 @@ Most important section. Plain language covering:
 - why it matters now
 
 Short paragraphs and bullets as needed. Expand when the transcript has layered
-reasoning.
+reasoning. When *stance* was earned, write the main judgments here in prose.
 
 ### Thematic sections
 
 Logical sections from the transcript. Each has a clear header; mix bullets and
-paragraphs; preserve reasoning, examples, and cause-and-effect.
+paragraphs; preserve reasoning, examples, and cause-and-effect. Carry *stance*
+in the section where the proposition is discussed.
 
 Typical section kinds (use only what fits): core ideas, mental models,
 patterns/loops, risks/tradeoffs, practical implications.
@@ -111,19 +115,20 @@ into thematic sections when that reads better.
 ### Key takeaways
 
 The most important insights — concise or expanded to match transcript depth.
-Do not drop a key takeaway for brevity.
+Do not drop a key takeaway for brevity. Restate earned *stance* judgments
+here in plain sentences.
 
-### Stance / Decisions / Action items / Open questions / Pull quotes /
+### Decisions / Action items / Open questions / Pull quotes /
 Timestamped sections / Reference insights / Evidence
 
 Only when they earn a place — read
 [references/optional-sections.md](references/optional-sections.md). Omit empty
-headings. Emit `### Stance on probes` when *focus* named probes or the room
-clearly took positions on proposals/outcomes. Prefer later/final wording when
-the room reverses itself; flag unresolved conflict rather than averaging.
+headings. Prefer later/final wording when the room reverses itself; flag
+unresolved conflict rather than averaging.
 
 **Done when:** Title + *core summary* + thematic sections + Key takeaways are
-present; optional sections appear only when earned.
+present; earned *stance* appears as prose in those sections; optional sections
+appear only when earned.
 
 ## 5. Exit check
 
@@ -131,8 +136,8 @@ present; optional sections appear only when earned.
 - *Core summary* anchors the document; structure matches transcript emphasis
 - No invented claims, decisions, owners, due dates, probes, or numbers
 - *Focus* (if any) visibly shaped emphasis
-- Stance rows (if any): polite-interest ≠ endorse; reframes explicit; no valence
-  collapse
+- *Stance* (if earned): label used as a word in a sentence; polite interest is
+  not treated as endorse; soft-yes + reframe pairs stay intact
 - Material claims that use evidence linking include quote + speaker (+ time when
   present)
 - Map-reduce runs: later wording wins on reversals; unresolved conflicts flagged
@@ -146,10 +151,12 @@ present; optional sections appear only when earned.
   from the transcript. Only include information explicitly in the transcript; do
   not add external knowledge. Leave owner/due null or mark missing when unstated.
 - Do not flatten *nuance* for false brevity; retain *signal*, key takeaways, and
-  stance reframe pairs over short length.
+  *stance* judgments over short length.
+- Do not emit a stance heading, scoring table, label codes, or confidence
+  scores. Write *stance* in prose.
 - Do not emit valence mood scores (pos/neg/neutral time series) or discovery
-  quadrant *Sentiment* / P-levels; *stance* is propositional reception only. Hand
-  scoring to `/discovery` only if the user asks after this summary.
+  quadrant *Sentiment* / P-levels. Hand those to `/discovery` only if the
+  user asks after this summary.
 - Do not emit a discovery *brief* or Gate charter; hand those to `/discovery` or
   `/design-doc` only if the user asks after this summary.
 - Do not emit YouTube, tweet/X, LinkedIn, thumbnail, or other marketing/publish

@@ -2,22 +2,28 @@
 name: release
 description: >
   Cut a versioned release: discover repo contract, version gate, prep via
-  commit, build before tag, publication gate, push one annotated v* tag, verify
-  GitHub Release. Use when the user asks to release, cut a version, tag a
-  release, or bootstrap missing release CI.
+  commit, compose editorial GitHub Release notes that link to CHANGELOG, build
+  before tag, publication gate, push one annotated v* tag, verify GitHub
+  Release. Use when the user asks to release, cut a version, tag a release,
+  write GitHub release notes, or bootstrap missing release CI.
 disable-model-invocation: true
 ---
 
 # release
 
 Prove the canonical version builds, then deliberately publish it. Owns version
-and channel intent, **version gate**, **publication gate**, local validation,
-tagging, and verification — not routine commits/PRs (**`commit`**) or PR
-integration (**`merge`**, only when prep must enter via PR). Does **not** mutate
-CHANGELOG — that is **`upkeep`** (via **`commit`** with release context).
+and channel intent, **version gate**, **publication gate**, public GitHub
+Release notes, local validation, tagging, and verification — not routine
+commits/PRs (**`commit`**) or PR integration (**`merge`**, only when prep must
+enter via PR). Does **not** mutate CHANGELOG — that is **`upkeep`** (via
+**`commit`** with release context).
 
 Invariant: **build before tag**. Session Unreleased hygiene and Unreleased →
-dated promotion are **`upkeep`**; this skill authorizes the cut and tags.
+dated promotion are **`upkeep`**; this skill authorizes the cut, writes
+**public notes**, and tags.
+
+Public notes are **editorial** product communication. They **link** to
+`CHANGELOG.md`; they do not paste it.
 
 ## Workflow
 
@@ -62,26 +68,40 @@ Pass release context into **`commit`** (prep). `commit` **must** run
 do not promote CHANGELOG here. Invoke **`merge`** only when policy requires PR
 into the release branch. Identify canonical release SHA after prep lands.
 
-Before local validate / publication gate, **re-confirm** on that SHA:
+Before notes / local validate / publication gate, **re-confirm** on that SHA:
 
 - dated `## [<authorized-version>]` exists with the cut content
 - `## [Unreleased]` does not still hold those bullets (empty/stub OK)
 
-Hard-stop if verify fails (unless user explicitly waives). Prefer deterministic
-notes via SoT
-[`scripts/changelog_release_notes.py`](scripts/changelog_release_notes.py)
-(repo path when dogfooding this library:
-`skills/release/scripts/changelog_release_notes.py`; CHANGELOG section +
-optional artifact blurb + Donation CTA footer) when the tag workflow owns
-`gh release create` — see
-[references/release-notes-template.md](references/release-notes-template.md).
-Do not hand-author a stub that ignores CHANGELOG.
+Hard-stop if verify fails (unless user explicitly waives).
 
 **Done when:** release commit SHA known **and** CHANGELOG verify passed on that
 commit (or explicit waive recorded). No soft “dated somehow” — missing cut =
 stop.
 
-### 5. Validate locally
+### 5. Compose public notes
+
+Act as a product communications editor. Follow
+[references/editorial-notes.md](references/editorial-notes.md) (two-stage
+analysis + filter) and
+[references/github-release-format.md](references/github-release-format.md)
+(shape + writing bar).
+
+Write `docs/releases/<authorized-version>.md`. If that file is not on the
+release SHA, land it via **`commit`** (same release context) and treat the new
+SHA as canonical.
+
+Wrap with SoT
+[`scripts/changelog_release_notes.py`](scripts/changelog_release_notes.py)
+(dogfood path: `skills/release/scripts/changelog_release_notes.py`) so the
+tag workflow can publish the same body. Do not paste the CHANGELOG section
+into the notes file. Do not hand-author a stub that ignores the editorial
+refs.
+
+**Done when:** notes file exists on the canonical SHA; wrap script exits 0;
+public body links to CHANGELOG and omits local-only / internal noise.
+
+### 6. Validate locally
 
 Run repo-required tests, then the release build command, then artifact checks
 where applicable ([references/local-build.md](references/local-build.md)).
@@ -91,7 +111,7 @@ On failure → **do not tag**. Fix via ordinary change flow; resume later.
 
 **Done when:** local validation passed for this SHA.
 
-### 6. Publication gate → tag → verify
+### 7. Publication gate → tag → verify
 
 Confirm exact tag + SHA + validation per
 [references/publication-gate.md](references/publication-gate.md). Affirmative
@@ -120,4 +140,8 @@ failure reported without retagging).
 - Do not tag or push without publication-gate authorization.
 - Do not promote Unreleased → dated CHANGELOG here — name **`upkeep`** via
   **`commit`**. Hard-stop (do not tag) if CHANGELOG verify fails after prep.
+- Do not paste `CHANGELOG.md` into GitHub Release notes; link it.
+- Do not publish local-only, gitignored, or internal engineering noise in
+  public notes.
+- Do not exaggerate security claims or publish exploit details.
 - Do not duplicate **`commit`** / **`upkeep`** / **`roadmap`** bodies.

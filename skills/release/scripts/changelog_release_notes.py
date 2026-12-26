@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Build GitHub Release notes from CHANGELOG + optional Donation CTA footer.
+"""Wrap editorial GitHub Release notes + optional Donation CTA footer.
 
-Extracts the dated ``## [<version>]`` section from Keep a Changelog markdown,
-optionally appends an artifact/install blurb, then a CTA footer derived from
-``.github/FUNDING.yml`` (preferred) or ``CONTEXT.md`` URL fallbacks.
+Reads the composed public notes file (default ``docs/releases/<version>.md``),
+requires a matching dated ``## [<version>]`` heading in CHANGELOG, optionally
+appends an artifact/install blurb and a CHANGELOG link, then a CTA footer
+derived from ``.github/FUNDING.yml`` (preferred) or ``CONTEXT.md`` URL
+fallbacks.
 
-Stdout = release body. Exit 1 if the version heading is missing.
+Stdout = release body. Exit 1 if the notes file or CHANGELOG heading is missing.
+Does not paste the CHANGELOG section into the GitHub body.
 """
 
 from __future__ import annotations
@@ -61,6 +64,17 @@ def extract_section(changelog: str, version: str) -> str | None:
         heading = m.group(0).rstrip()
         return f"{heading}\n\n{body}".rstrip() + "\n"
     return None
+
+
+def default_notes_path(repo_root: Path, version: str) -> Path:
+    return repo_root / "docs" / "releases" / f"{version}.md"
+
+
+CHANGELOG_LINK_RE = re.compile(r"CHANGELOG\.md", re.IGNORECASE)
+
+
+def changelog_footer(href: str = "CHANGELOG.md") -> str:
+    return f"**Full technical changelog:** [{href}]({href})"
 
 
 def _strip_yaml_comment(value: str) -> str:
@@ -171,15 +185,22 @@ def build_notes(
     *,
     changelog_text: str,
     version: str,
+    notes_body: str,
     extra_note: str | None,
     ctas: list[tuple[str, str, str]],
+    changelog_href: str = "CHANGELOG.md",
 ) -> str:
-    section = extract_section(changelog_text, version)
-    if section is None:
+    if extract_section(changelog_text, version) is None:
         raise ValueError(f"No CHANGELOG heading ## [{version}] found")
-    parts = [section.rstrip(), ""]
+    body = notes_body.strip()
+    if not body:
+        raise ValueError("Editorial release notes file is empty")
+    parts = [body, ""]
     if extra_note and extra_note.strip():
         parts.append(extra_note.strip())
+        parts.append("")
+    if CHANGELOG_LINK_RE.search(body) is None:
+        parts.append(changelog_footer(changelog_href))
         parts.append("")
     footer = render_cta_footer(ctas)
     if footer:
@@ -204,9 +225,15 @@ def main(argv: list[str] | None = None) -> int:
         help="CHANGELOG path (default: <repo-root>/CHANGELOG.md)",
     )
     parser.add_argument(
+        "--notes-file",
+        type=Path,
+        default=None,
+        help="Editorial notes markdown (default: <repo-root>/docs/releases/<version>.md)",
+    )
+    parser.add_argument(
         "--extra-note",
         default="",
-        help="Optional install/artifact blurb appended after the CHANGELOG section",
+        help="Optional install/artifact blurb appended after the editorial notes",
     )
     parser.add_argument(
         "--no-cta",
@@ -221,6 +248,15 @@ def main(argv: list[str] | None = None) -> int:
         print(f"CHANGELOG not found: {changelog_path}", file=sys.stderr)
         return 1
 
+    notes_path = (
+        args.notes_file.resolve()
+        if args.notes_file
+        else default_notes_path(root, args.version)
+    )
+    if not notes_path.is_file():
+        print(f"Editorial release notes not found: {notes_path}", file=sys.stderr)
+        return 1
+
     ctas: list[tuple[str, str, str]] = []
     if not args.no_cta:
         ctas = resolve_ctas(root)
@@ -229,6 +265,7 @@ def main(argv: list[str] | None = None) -> int:
         notes = build_notes(
             changelog_text=changelog_path.read_text(encoding="utf-8"),
             version=args.version,
+            notes_body=notes_path.read_text(encoding="utf-8"),
             extra_note=args.extra_note or None,
             ctas=ctas,
         )

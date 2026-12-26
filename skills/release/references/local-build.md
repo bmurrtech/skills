@@ -1,6 +1,6 @@
 # Local build validation
 
-Read in step 4.
+Read in step 6.
 
 ## Levels (where applicable)
 

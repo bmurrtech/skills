@@ -12,9 +12,10 @@ description: >
 
 # upkeep
 
-Keep `AGENTS.md` accurate and executable. Keep `CHANGELOG.md` current for
-human/release notes. Do not edit `CONTEXT.md` or `knowledge/` here — that is
-the `context` skill.
+Keep `AGENTS.md` accurate and executable. Keep `CHANGELOG.md` current as the
+engineering / operator record. Public GitHub Release notes are **`release`**
+(editorial; they link here). Do not edit `CONTEXT.md` or `knowledge/` here —
+that is the `context` skill.
 
 ## Completion bar
 
@@ -60,14 +61,18 @@ If it **exists** and this upkeep follows **`implement`** / **`code-review`** /
 
 1. Ensure a `## [Unreleased]` section exists (create near the top, above dated
    releases, if absent).
-2. Add concise bullets for **user-facing or operator-facing** changes from the
-   session that are not already listed — packaging/CI/workflow, skills
-   behavior, install contract, ADRs. Skip pure typo/noise.
+2. Add concise bullets for **tracked user-facing or operator-facing** changes
+   from the session that are not already listed — packaging/CI/workflow,
+   skills behavior, install contract, ADRs. Skip pure typo/noise. Omit
+   local-only work — rules:
+   [references/changelog-hygiene.md](references/changelog-hygiene.md).
 3. Apply **release-cut** when context warrants — see
    [references/release-cut.md](references/release-cut.md). Without release
    context: do **not** invent a version bump.
 
-**Done when:** changelog exists; Unreleased reflects the session (ordinary); or
+**Done when:** changelog exists; Unreleased reflects notable tracked session
+change (ordinary) and
+[references/changelog-hygiene.md](references/changelog-hygiene.md) holds; or
 in release-cut, evidence in
 [references/release-cut.md](references/release-cut.md) holds — dated
 `## [<authorized-version>]` with cut content **and** Unreleased empty/stub
@@ -120,6 +125,8 @@ material.
   `release_intent` + confirmed version.
 - Do not invent CHANGELOG content to unblock a release when CHANGELOG is
   missing — hard-stop or honor explicit waive.
+- Do not list local-only, gitignored, or agent-home work in CHANGELOG.
+- Do not write GitHub Release notes here — name **`release`**.
 - Do **not** “heal” setup **B** repos by re-adding `/docs/prd/` (or equivalent)
   ignore lines — PRD track-vs-ignore is owned by **`setup-bmurrtech-skills`**
   ([ADR 0013](../../docs/adr/0013-ADR-prd-tracking-choice.md)); upkeep has no

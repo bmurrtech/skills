@@ -12,7 +12,7 @@ Repo knowledge for agents. Start at [CONTEXT.md](../CONTEXT.md) for the glossary
 - [Universal sprint skill](universal-sprint-skill.md) — portable implement/review/tdd for any consumer
 - [Test map](test-map.md) — OKF seam → smallest test run; AGENTS one-liner index
 - [Skills release artifact](skills-release-artifact.md) — filtered install tarball (`skills/` + LICENSE)
-- [Changelog release notes](changelog-release-notes.md) — test map for CHANGELOG extract + CTA footer
+- [Changelog release notes](changelog-release-notes.md) — test map for editorial notes wrap + CTA footer
 - [Package skills](package-skills.md) — test map for release include/exclude
 - [Docx ensure](docx-ensure.md) — test map for ToolchainReady, digests, LibreOffice hints, probe-only ensure
 - [ADR](adr.md) — decisions under `docs/adr/`
@@ -24,10 +24,11 @@ Repo knowledge for agents. Start at [CONTEXT.md](../CONTEXT.md) for the glossary
 - [Roadmap](roadmap.md) — durable idea ledger; capture → promote → publish
 - [Roadmap promote](roadmap-promote.md) — test map for roadmap ensure/append/mark scripts
 - [upkeep](upkeep.md) — AGENTS.md maintenance
-- [context](context.md) — glossary and OKF maintenance
+- [context](context.md) — Lean L1 glossary + OKF memory maintenance
 - [Skill scripts vs LLM](skill-scripts.md) — when to script vs let the model judge
 - [discovery](discovery.md) — prep/capture/brief/rank modes, team OKF bundles, KPFS scoring
 - [Discovery priority score](discovery-priority-score.md) — test map for priority_score.py (KPFS → P0–P3)
+- [Doop deferred](doop-deferred.md) — catalog deferral + re-add checklist when doop is stable
 - [Ensure doop](ensure-doop.md) — test map for local-only doop (`skills/doop/` gitignored until stable)
 - [Summarize transcript](summarize-transcript.md) — test map for assess/chunk scripts + e2e fixture
 - [Check slides](check-slides.md) — test map for visual-explainer slide structural checker

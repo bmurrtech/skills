@@ -57,3 +57,5 @@ before stage/commit/push:
 Hard-stop if cut was skipped, Unreleased still carries release content, or the
 dated heading is missing. Do **not** promote CHANGELOG here — name **`upkeep`**
 ([`../../upkeep/references/release-cut.md`](../../upkeep/references/release-cut.md)).
+Do **not** compose GitHub Release notes here — name **`release`**. Public notes
+are not a CHANGELOG paste.

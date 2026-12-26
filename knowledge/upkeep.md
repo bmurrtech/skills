@@ -7,7 +7,7 @@ tags: [agents, upkeep, changelog]
 
 # upkeep
 
-**upkeep** keeps the agent operating manual and release notes accurate.
+**upkeep** keeps the agent operating manual and `CHANGELOG.md` accurate. Public GitHub Release notes are **`release`**.
 
 ## Owns
 
@@ -27,13 +27,15 @@ Run after [`implement`](../skills/implement/SKILL.md) and [`code-review`](../ski
 
 ## Changelog rules
 
-See skill [references/release-cut.md](../skills/upkeep/references/release-cut.md)
+See skill [references/changelog-hygiene.md](../skills/upkeep/references/changelog-hygiene.md),
+[references/release-cut.md](../skills/upkeep/references/release-cut.md),
 and [commit maintenance](../skills/commit/references/maintenance.md). Summary:
-ordinary = Unreleased honesty; release-cut = promote only with authorized
-version; Done-when evidence = dated `## [<version>]` holds cut content and
-Unreleased is empty/stub (not still carrying those bullets); callers
-(**`commit`** / **`release`**) **CHANGELOG verify** before stage/push/tag;
-missing CHANGELOG under `release_intent` hard-stops unless waived.
+ordinary = Unreleased honesty for notable **tracked** change (omit local-only);
+release-cut = promote only with authorized version; Done-when evidence = dated
+`## [<version>]` holds cut content and Unreleased is empty/stub (not still
+carrying those bullets); callers (**`commit`** / **`release`**) **CHANGELOG
+verify** before stage/push/tag; missing CHANGELOG under `release_intent`
+hard-stops unless waived. Public notes are editorial and link to CHANGELOG.
 
 ## Related
 

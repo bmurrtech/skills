@@ -18,7 +18,8 @@ Scaffold minimal tag-triggered workflow that:
 - checks out, sets up toolchain as needed
 - runs the **same** local release/package command
 - creates GitHub Release / attaches artifacts as the repo already intends
-- builds release notes via CHANGELOG extract (not a hardcoded stub)
+- publishes editorial notes from `docs/releases/<version>.md` via the wrap
+  script (CHANGELOG is linked, not pasted; not a hardcoded stub)
 - for SemVer pre-release versions (`X.Y.Z-<id>`, e.g. `-rcN`), pass
   `gh release create --prerelease --latest=false` so GitHub **Latest** stays on
   the newest stable release
@@ -29,7 +30,8 @@ Do not embed one-off language recipes that diverge from the local command.
 
 1. Copy SoT [`../scripts/changelog_release_notes.py`](../scripts/changelog_release_notes.py)
    → consumer `scripts/changelog_release_notes.py` (one file; no library-ops twin).
-2. In the workflow’s `gh release create` step, set notes from:
+2. Ensure the workflow fails if `docs/releases/$VERSION.md` is missing.
+3. In the workflow’s `gh release create` step, set notes from:
 
    ```bash
    NOTES="$(python3 scripts/changelog_release_notes.py \
@@ -41,10 +43,13 @@ Do not embed one-off language recipes that diverge from the local command.
    (This library dogfoods `python3 skills/release/scripts/changelog_release_notes.py`
    instead of maintaining a second copy under repo `scripts/`.)
 
-3. CTA footer is automatic when `.github/FUNDING.yml` (or CONTEXT URLs) exist —
-   see [release-notes-template.md](release-notes-template.md). Do not invent
+4. CTA footer is automatic when `.github/FUNDING.yml` (or CONTEXT URLs) exist —
+   see [github-release-format.md](github-release-format.md). Do not invent
    donation links during bootstrap; that is **`setup-bmurrtech-skills`**
    Donation CTA opt-in.
+
+Editorial composition happens at release time (**`release`** step 5), not
+during bootstrap. Bootstrap only wires the wrap path.
 
 ## After scaffold
 

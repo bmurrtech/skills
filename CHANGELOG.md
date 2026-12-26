@@ -9,9 +9,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`knowledge/doop-deferred.md`**: re-add checklist for when experimental
+  **`doop`** returns to the published catalog (setup scratch, scaffold, glossary).
+
 ### Changed
 
-### Fixed
+- **`context`**: OKF framed as Lean L1 glossary + `knowledge/` memory corpus
+  (search-before-write, post-task memory review, boundaries)
+- **`setup-bmurrtech-skills`**: **Enable discovery?** gate (default Off) then
+  Commit A/B when enabled; stop provisioning `.scratch/doop/` while doop is
+  deferred; discovery Off omits discovery gitignore/AGENTS/CONTEXT surface.
+- Glossary / scaffold / how-to: Lean PD wording; discovery enable+A/B; doop
+  softened to deferred + pointer to re-add checklist.
+- **`summarize-transcript`**: drop Stance on probes scoring tables and
+  Confidence H/M/L labels; keep positions in ordinary summary prose.
+- **`summarize-transcript`**: restore substance labels (endorse, conditional,
+  polite interest, reframe, reject, defer, unclear) as prose judgments in the
+  summary; still no stance table and no confidence scores.
+- **`release`**: GitHub Release notes are editorial (`docs/releases/<version>.md`)
+  and link to `CHANGELOG.md` instead of pasting it; wrap script + tag workflow
+  require the notes file ([ADR 0016](docs/adr/0016-ADR-editorial-github-release-notes.md)).
+- **`upkeep`**: CHANGELOG omits local-only / gitignored / agent-home work.
+- **`commit`**: release maintenance still verifies CHANGELOG; public notes stay
+  with **`release`**.
 
 ## [0.3.0] - 2026-11-21
 

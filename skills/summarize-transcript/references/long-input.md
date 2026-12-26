@@ -46,18 +46,19 @@ Preserve (never drop for brevity):
 - narrative / topic arc and transitions
 - ideas that support future thinking, even if not immediately actionable
 - anything the *focus* directive calls out
-- *stance* pairs: proposal/question/outcome + surface reply + substance/reframe
-  (e.g. "Would X solve Y?" → "nice, but real issue is Z") — keep as one unit
+- *stance* judgments: proposition + label + what the room actually did,
+  including a soft yes paired with a different real issue — keep as one unit
 - decisions, action items, open questions (owner/due only when explicit)
 
 Drop only: pure repetition, filler, off-topic chatter, hype.
 
 Inject `FOCUS:` when present. Prefer missing compression over missing key
-takeaways, *signal*, or reframe pairs. Do not collapse stance pairs into
-"mixed sentiment."
+takeaways, *signal*, or *stance* judgments. When positions appear, use the
+labels in [stance.md](stance.md).
 
 **Done when:** every chunk has a map file of atomic notes with quotes; maps are
-usable alone as section notes; any stance pairs in the chunk appear in the map.
+usable alone as section notes; any *stance* judgment in the chunk appears in
+the map.
 
 ## Reduce
 
@@ -67,8 +68,8 @@ final emit shape (Title → *core summary* → themes → implications → takea
 → optional sections).
 
 Synthesize from the notes — do not concatenate and do not summarize
-summaries-of-summaries. Remove overlap redundancy. Keep *nuance* and stance
-reframe pairs intact (no averaging into valence mood).
+summaries-of-summaries. Remove overlap redundancy. Keep *nuance* and *stance*
+judgments intact, written as prose.
 
 **Reversals:** when the room changes position, prefer later/final wording.
 Flag unresolved conflict rather than averaging or dropping the reversal.

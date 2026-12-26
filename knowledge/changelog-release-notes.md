@@ -1,6 +1,6 @@
 ---
 title: Changelog release notes
-description: Seam map for CHANGELOG extract + Donation CTA footer used by release CI.
+description: Seam map for editorial GitHub notes wrap + Donation CTA footer used by release CI.
 type: test-map
 tags: [tests, release, changelog, funding]
 ---
@@ -9,9 +9,11 @@ tags: [tests, release, changelog, funding]
 
 ## Seam
 
-`skills/release/scripts/changelog_release_notes.py` — extract dated CHANGELOG
-section; append optional artifact blurb; CTA footer from `.github/FUNDING.yml`
-or CONTEXT URL fallback. Single SoT (no repo-`scripts/` twin).
+`skills/release/scripts/changelog_release_notes.py` — wrap
+`docs/releases/<version>.md`; require dated CHANGELOG heading; append optional
+artifact blurb and CHANGELOG link; CTA footer from `.github/FUNDING.yml` or
+CONTEXT URL fallback. Does not paste the CHANGELOG section. Single SoT (no
+repo-`scripts/` twin).
 
 ## Run
 
@@ -25,5 +27,5 @@ python3 -m unittest tests.test_changelog_release_notes -v
 
 ## Related
 
-- ADR: [0015-ADR-donation-cta-changelog-release-notes.md](../docs/adr/0015-ADR-donation-cta-changelog-release-notes.md)
-- Glossary: Donation CTA / FUNDING.yml / Release notes (CHANGELOG extract)
+- ADR: [0016-ADR-editorial-github-release-notes.md](../docs/adr/0016-ADR-editorial-github-release-notes.md)
+- Glossary: Donation CTA / FUNDING.yml / Release notes

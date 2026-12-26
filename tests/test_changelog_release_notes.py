@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import importlib.util
+import io
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -38,6 +40,10 @@ SAMPLE_CHANGELOG = """# Changelog
 
 ### Added
 - feature A
+- Local .scratch/ pad for untracked agent dumps
+
+### Changed
+- .gitignore: also ignore /pm/, .agents/, .claude/
 
 ### Fixed
 - bug B
@@ -46,6 +52,23 @@ SAMPLE_CHANGELOG = """# Changelog
 
 ### Changed
 - older
+"""
+
+SAMPLE_NOTES = """# What's New in Example 1.2.3
+
+**Released:** 2026-10-01
+
+A clearer way to finish the main task.
+
+## New Features
+
+### Feature A
+
+You can now complete feature A without leaving the main flow.
+
+---
+
+**Full technical changelog:** [CHANGELOG.md](CHANGELOG.md)
 """
 
 
@@ -80,28 +103,85 @@ patreon: # empty
         self.assertIn("https://ko-fi.com/bmurrtech", urls)
         self.assertIn("https://www.buymeacoffee.com/bmurrtech", urls)
 
-    def test_build_notes_with_cta_and_extra(self) -> None:
+    def test_build_notes_uses_editorial_body_not_changelog_dump(self) -> None:
         notes = crn.build_notes(
             changelog_text=SAMPLE_CHANGELOG,
             version="1.2.3",
+            notes_body=SAMPLE_NOTES,
             extra_note="Artifact blurb.",
             ctas=[
                 ("ko_fi", "Ko-fi", "https://ko-fi.com/bmurrtech"),
             ],
         )
-        self.assertIn("feature A", notes)
+        self.assertIn("What's New in Example 1.2.3", notes)
+        self.assertIn("complete feature A", notes)
         self.assertIn("Artifact blurb.", notes)
         self.assertIn("## Support", notes)
         self.assertIn("https://ko-fi.com/bmurrtech", notes)
+        self.assertIn("[CHANGELOG.md](CHANGELOG.md)", notes)
+        self.assertNotIn(".scratch/", notes)
+        self.assertNotIn(".gitignore", notes)
+        self.assertNotIn("bug B", notes)
+        self.assertNotIn("## [1.2.3]", notes)
+
+    def test_build_notes_appends_changelog_link_when_missing(self) -> None:
+        notes = crn.build_notes(
+            changelog_text=SAMPLE_CHANGELOG,
+            version="1.2.3",
+            notes_body="# What's New\n\nShips feature A for users.\n",
+            extra_note=None,
+            ctas=[],
+        )
+        self.assertIn("**Full technical changelog:** [CHANGELOG.md](CHANGELOG.md)", notes)
 
     def test_build_notes_omits_cta_when_empty(self) -> None:
         notes = crn.build_notes(
             changelog_text=SAMPLE_CHANGELOG,
             version="1.2.3",
+            notes_body=SAMPLE_NOTES,
             extra_note=None,
             ctas=[],
         )
         self.assertNotIn("## Support", notes)
+
+    def test_build_notes_requires_changelog_heading(self) -> None:
+        with self.assertRaises(ValueError):
+            crn.build_notes(
+                changelog_text=SAMPLE_CHANGELOG,
+                version="9.9.9",
+                notes_body=SAMPLE_NOTES,
+                extra_note=None,
+                ctas=[],
+            )
+
+    def test_main_reads_default_notes_file(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "CHANGELOG.md").write_text(SAMPLE_CHANGELOG, encoding="utf-8")
+            notes_dir = root / "docs" / "releases"
+            notes_dir.mkdir(parents=True)
+            (notes_dir / "1.2.3.md").write_text(SAMPLE_NOTES, encoding="utf-8")
+            stdout = io.StringIO()
+            with redirect_stdout(stdout):
+                code = crn.main(
+                    ["--version", "1.2.3", "--repo-root", str(root), "--no-cta"]
+                )
+            self.assertEqual(code, 0)
+            out = stdout.getvalue()
+            self.assertIn("What's New in Example 1.2.3", out)
+            self.assertNotIn(".scratch/", out)
+
+    def test_main_fails_when_notes_file_missing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "CHANGELOG.md").write_text(SAMPLE_CHANGELOG, encoding="utf-8")
+            stderr = io.StringIO()
+            with redirect_stderr(stderr):
+                code = crn.main(
+                    ["--version", "1.2.3", "--repo-root", str(root), "--no-cta"]
+                )
+            self.assertEqual(code, 1)
+            self.assertIn("Editorial release notes not found", stderr.getvalue())
 
     def test_main_reads_repo_funding(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

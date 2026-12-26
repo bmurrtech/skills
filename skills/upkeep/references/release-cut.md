@@ -27,6 +27,10 @@ If either fails → cut is incomplete; do not report success. Callers
 [`../../commit/references/maintenance.md`](../../commit/references/maintenance.md)
 **CHANGELOG verify**.
 
+Cut content still follows
+[changelog-hygiene.md](changelog-hygiene.md) (no local-only bullets). Public
+GitHub notes are composed by **`release`**, not by pasting this section.
+
 ## Missing CHANGELOG
 
 | Condition | Behavior |

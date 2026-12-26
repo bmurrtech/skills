@@ -3,10 +3,10 @@
 <!-- File: docs/adr/0015-ADR-donation-cta-changelog-release-notes.md -->
 
 ## Status
-Accepted
+Superseded
 - **Date (optional):** 2026-10-18
 - **Supersedes:** —
-- **Superseded by:** —
+- **Superseded by:** [0016-ADR-editorial-github-release-notes.md](0016-ADR-editorial-github-release-notes.md)
 - **Related ADRs:** [0005-ADR-skills-release-artifact.md](0005-ADR-skills-release-artifact.md), [0013-ADR-prd-tracking-choice.md](0013-ADR-prd-tracking-choice.md)
 - **Related PRDs:** —
 

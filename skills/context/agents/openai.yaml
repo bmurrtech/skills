@@ -1,5 +1,5 @@
 interface:
   display_name: "Context"
-  short_description: "Maintain glossary and OKF"
+  short_description: "Maintain glossary and OKF memory"
 policy:
   allow_implicit_invocation: true

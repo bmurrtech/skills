@@ -1,7 +1,7 @@
-# Discovery records tracking choice
+# Discovery records — enable + tracking choice
 
 Read during **Present and confirm** and **Write** when applying or flipping
-`docs/discovery/` track-vs-ignore policy. Pattern mirrors
+`docs/discovery/` enablement and track-vs-ignore policy. Pattern mirrors
 [prd-tracking.md](prd-tracking.md) / [ADR 0013](../../../docs/adr/0013-ADR-prd-tracking-choice.md)
 (no separate ADR yet).
 
@@ -9,21 +9,33 @@ Bundles under `docs/discovery/` may hold personal and client-confidential data:
 names, emails, titles/roles, client business details, pain points, stakeholder
 sentiment, tech stack/systems, and similar evidence-derived fields.
 
-## Prompt shape
+Useful for business analysts and forward-deployed engineers using **`discovery`**.
+Repos that never run discovery can leave it **Off**.
+
+## Two-gate prompt (always re-ask)
 
 Always re-ask on every setup run (idempotent flip path). Show **detected**
-policy first, then:
+state first, then both gates:
 
 ```text
-**Detected:** docs/discovery/ is <ignored | tracked | unset | conflict>
+**Detected:** docs/discovery/ is <off | ignored | tracked | unset | conflict>
 
-**Commit discovery records?** (setup policy A/B — not grill-me next-step A/B/C)
-Team OKF under docs/discovery/<team>/ can include names, emails, titles/roles,
-client business details, pain points, stakeholder sentiment, tech stack/systems,
-and other client-confidential data.
+**Enable discovery records?** (setup — not grill-me next-step A/B/C)
+Team OKF under docs/discovery/<team>/ for prep → capture → brief → rank
+(business analysis / FDE stakeholder work). Can include names, emails,
+titles/roles, client details, pain points, sentiment, stack.
 
-**A)** Keep `docs/discovery/` **ignored** (gitignored) — default; keeps PII/client
-    data out of VCS unless you opt in
+**No)** Leave discovery **off** — no discovery ignore line, no discovery
+    AGENTS/CONTEXT surface, no docs/discovery/ provision
+**Yes)** Enable discovery — then choose Commit A/B below
+
+➡️ **No** (default; no reply / LGTM / bare affirmatives → No)
+
+If **Yes**:
+
+**Commit discovery records?** (setup policy A/B)
+**A)** Keep `docs/discovery/` **ignored** (gitignored) — default; keeps
+    PII/client data out of VCS unless you opt in
 **B)** **Track** `docs/discovery/` — shareable for teammates + remote agents.
     Prefer a **private** repo (never public). Unsure? See
     https://github.com/bmurrtech/skills/blob/main/docs/how-to-discovery.md
@@ -31,11 +43,11 @@ and other client-confidential data.
     https://github.com/bmurrtech/skills/blob/main/docs/how-to-bmurrtech-skills.md
     (Discovery records).
 
-➡️ **A** (default; no reply / LGTM / affirmatives → A)
+➡️ **A** (default after Yes; silence / LGTM / affirmatives → A)
 ```
 
 If Explore found **conflict**: state both facts; recommend resolve (remove ignore
-**or** untrack) before applying; still accept A or B as the target policy.
+**or** untrack) before applying; still accept Off / A / B as the target policy.
 
 ## Detect (Explore)
 
@@ -45,6 +57,9 @@ and `docs/discovery/` as the same surface.
 
 Let `tracked_files` = `git ls-files docs/discovery` is non-empty.
 
+Let `surface` = AGENTS overview/structure/Git bullets (or CONTEXT stub lines)
+that state discovery policy (ignored, tracked, or enablement).
+
 Classify **exactly one** (evaluate in this order):
 
 | Order | Class | Evidence |
@@ -52,7 +67,10 @@ Classify **exactly one** (evaluate in this order):
 | 1 | `conflict` | `ignore` **and** `tracked_files` |
 | 2 | `ignored` | `ignore` **and not** `tracked_files` |
 | 3 | `tracked` | **not** `ignore` **and** `tracked_files` |
-| 4 | `unset` | **not** `ignore` **and not** `tracked_files` (greenfield / empty path) |
+| 4 | `off` | **not** `ignore` **and not** `tracked_files` **and not** `surface` |
+| 5 | `unset` | **not** `ignore` **and not** `tracked_files` **and** `surface` (stale prose without ignore/track files — treat as needs write) |
+
+Greenfield with no discovery mentions → **`off`**.
 
 ## Target files (only these for this choice)
 
@@ -67,7 +85,15 @@ Do **not** invent a policy marker file. Do **not** create library how-tos in the
 
 ## Write matrix
 
-### A — ignore
+### Off — discovery disabled
+
+1. **`.gitignore`:** remove only `docs/discovery` ignore lines this skill owns (same ownership list as B below). Leave all other ignores untouched.
+2. **`AGENTS.md`:** remove setup-owned discovery overview / structure / Git bullets (ignored **and** tracked variants). Do not leave a “discovery off” ops essay.
+3. **`CONTEXT.md`:** if stub create or edit allowed — remove setup-owned discovery gloss/hard-rule lines.
+4. Do **not** create `docs/discovery/` or a discovery index stub.
+5. Report: discovery **Off**. If flipping from tracked files still in the index, warn; offer `git rm -r --cached docs/discovery` **only after explicit confirm** (do not run unprompted). Existing on-disk ignored files may remain; they are simply ungoverned by setup until re-enabled.
+
+### A — enabled + ignore
 
 1. **`.gitignore`:** ensure a distinct `/docs/discovery/` entry (append if missing). Prefer append over rewrite. Contiguous comment optional, e.g. “Discovery OKF — default ignored (setup A); track via setup B.”
 2. **`AGENTS.md`:** set policy lines to local/ignored:
@@ -75,9 +101,9 @@ Do **not** invent a policy marker file. Do **not** create library how-tos in the
    - Structure: `docs/discovery/` — discovery OKF (ignored)
    - Git & PR: include `docs/discovery/` among ignored trees in the never-commit-secrets bullet; **remove** any “tracked by setup choice” discovery bullet
 3. **`CONTEXT.md`:** if stub create or edit allowed — one hard-rule / gloss line: discovery records ignored (ADRs tracked); cite setup / how-tos, do not duplicate AGENTS bullets.
-4. Report: policy **A**. If flipping from tracked files still in the index, warn: ignore applies going forward; offer `git rm -r --cached docs/discovery` **only after explicit confirm** (do not run unprompted).
+4. Report: policy **A** (enabled). If flipping from tracked files still in the index, warn; offer `git rm -r --cached docs/discovery` **only after explicit confirm**.
 
-### B — track (commit)
+### B — enabled + track (commit)
 
 1. **`.gitignore`:** remove only `docs/discovery` ignore lines this skill owns (`/docs/discovery/`, `docs/discovery/`, `/docs/discovery/*`, `docs/discovery/**`, and a contiguous comment line that documents `docs/discovery` ignore/track policy). Leave all other ignores untouched.
 2. **`AGENTS.md`:** set policy lines to tracked:
@@ -86,18 +112,19 @@ Do **not** invent a policy marker file. Do **not** create library how-tos in the
    - Git & PR: **omit** `docs/discovery/` from ignored trees; add:
      - `` `docs/discovery/` **is tracked by setup choice** (not in `.gitignore`) — keep the repo **private**; see how-to-discovery Personal data. ``
 3. **`CONTEXT.md`:** if stub create or edit allowed — one hard-rule / gloss line: discovery tracked by setup choice; private-repo recommend; cite setup/how-tos.
-4. Report: policy **B**; remind private-repo; next **`commit`** can add `docs/discovery/` files.
+4. Report: policy **B** (enabled); remind private-repo; next **`commit`** can add `docs/discovery/` files.
 
 ### Idempotent no-op
 
 | Chosen | Already matches when |
 |--------|----------------------|
+| **Off** | class is `off` **and** no setup-owned discovery surface remains |
 | **A** | class is `ignored` **and** AGENTS (and CONTEXT when in scope) already state ignore |
 | **B** | class is `tracked` **and** AGENTS (and CONTEXT when in scope) already state track |
 
 `unset` and `conflict` are **never** no-ops — always apply the write matrix (after conflict warning).
 
-Skip matching surfaces; report “already A/B”.
+Skip matching surfaces; report “already Off/A/B”.
 
 ### Patch discipline
 
@@ -145,10 +172,15 @@ Skip matching surfaces; report “already A/B”.
 
 (Omit `docs/discovery/` from the ignored-trees list; keep `docs/prd/` in that list only when PRD policy is **A**.)
 
+### Off
+
+No discovery overview / structure / Git bullets. Secrets line omits `docs/discovery/`.
+
 ## Boundaries
 
-- Do **not** default to B on silence — silence / LGTM / bare affirmatives → **A**.
+- Do **not** default to Yes or B on silence — silence / LGTM / bare affirmatives → **No** (Off); after Yes, silence → **A**.
 - Do **not** `git rm --cached` without explicit confirm.
 - Do **not** invent a discovery policy marker file.
-- Do **not** let **`upkeep`** “heal” B by re-adding `/docs/discovery/` — upkeep has no gitignore discovery mandate.
+- Do **not** let **`upkeep`** “heal” B or Off by re-adding `/docs/discovery/` — upkeep has no gitignore discovery mandate.
 - On **B**, always surface the private-repo recommendation and the two how-to links from the prompt.
+- Re-runs must be able to flip Off ↔ A ↔ B without requiring a marker file.
